@@ -1,0 +1,26 @@
+# =============================================================================
+# QueueStorm Investigator — runtime + dev dependencies
+# Pinned to exact versions known to pass `pytest` and the Rubric §Security
+# tests. Render installs this file with `pip install -r requirements.txt`
+# during the build phase — DO NOT add unpinned versions or comments that
+# could break parsing.
+# =============================================================================
+
+# --- Runtime ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+structlog==24.4.0
+psutil==6.1.1
+httpx==0.28.1
+
+# --- Optional LLM fallback (only loaded when CLASSIFIER_BACKEND=llm) ---
+# Listed explicitly so Render does not fail the build when the hybrid
+# path is activated. The runtime imports `anthropic` inside a try/except
+# so the rule-based production path stays zero-dependency.
+anthropic==0.39.0
+
+# --- Dev / test ---
+pytest==8.3.4
+pytest-asyncio==0.24.0

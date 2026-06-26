@@ -1,0 +1,64 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Test / coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / editor
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Project-specific
+.env
+.env.*
+!.env.example
+.puku/
+
+# Hackathon reference PDFs (problem statement / rubric / instructions).
+# Do NOT push the official problem materials to the public submission repo.
+SUST_Hackathon_Preli_Problem_Statement.pdf
+SUST_Preli_Evaluation_Rubric_Sanitized.pdf
+SUST_Preli_Team_Instructions_Manual_Sanitized.pdf
+
+# Python toolchain
+pip-log.txt
+pip-delete-this-directory.txt
+
+# OS
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent

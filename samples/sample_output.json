@@ -1,0 +1,46 @@
+{
+  "_comment": "Example request/response pair for QueueStorm Investigator.",
+  "request": {
+    "ticket_id": "T-2026-0001",
+    "complaint": "I sent 5000 taka to the merchant but the payment failed and money was deducted.",
+    "language": "en",
+    "channel": "in_app_chat",
+    "user_type": "customer",
+    "transaction_history": [
+      {
+        "transaction_id": "TXN-20260414-001",
+        "timestamp": "2026-04-14T14:08:22Z",
+        "type": "transfer",
+        "amount": 5000.0,
+        "counterparty": "01712345678",
+        "status": "failed"
+      }
+    ],
+    "metadata": {}
+  },
+  "response": {
+    "ticket_id": "T-2026-0001",
+    "relevant_transaction_id": "TXN-20260414-001",
+    "evidence_verdict": "consistent",
+    "case_type": "payment_failed",
+    "severity": "medium",
+    "department": "payments_ops",
+    "agent_summary": "Customer reports a payment that failed but balance was deducted involving 5000 BDT. Transaction TXN-20260414-001 shows a failed transfer. The transaction record supports the customer's account. Routed to payments ops for investigation at medium severity.",
+    "recommended_next_action": "Assign to payments_ops for gateway log review and reconciliation.",
+    "customer_reply": "Thank you for contacting bKash. We have located a failed payment in your recent activity. Our payments team will verify the transaction and update you on the outcome.",
+    "human_review_required": false,
+    "confidence": 0.78,
+    "reason_codes": [
+      "amount_match",
+      "time_match",
+      "status_conflict_failed_vs_completed",
+      "payment_failed"
+    ]
+  },
+  "_notes_on_safety": [
+    "All output strings were filtered by app.safety.output_filter before returning.",
+    "Any 4-19 digit run from the user's complaint (phone, PIN, OTP, txn ID) is masked.",
+    "Customer reply never promises a refund, return of money, or echoes credentials.",
+    "human_review_required flips to true when prompt-injection or credential-disclosure is detected."
+  ]
+}

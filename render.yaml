@@ -1,0 +1,40 @@
+# =============================================================================
+# Render Blueprint — one-click production deploy for QueueStorm Investigator.
+# Push this repo to GitHub, then in Render click "New +" → "Blueprint" →
+# point it at this repo. Render will detect this file and provision:
+#   1. A Docker web service ("queuestorm-investigator")
+#   2. A healthcheck against /health
+#   3. The env vars below (override ANTHROPIC_API_KEY in the dashboard to
+#      enable the hybrid LLM path; leave it blank to stay on the
+#      deterministic rule-based backend).
+# =============================================================================
+services:
+  - type: web
+    name: queuestorm-investigator
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 8000
+      - key: WORKERS
+        value: 2
+      - key: CLASSIFIER_BACKEND
+        value: rule
+      - key: LOG_JSON
+        value: 1
+      - key: HEALTH_MEM_MAX_MB
+        value: 350
+      - key: REQUEST_BUDGET_MS
+        value: 15000
+      - key: IDEMPOTENCY_MAX
+        value: 2048
+      - key: IDEMPOTENCY_TTL_SEC
+        value: 600
+      - key: ANTHROPIC_API_KEY
+        sync: false   # set in the Render dashboard — never commit real keys

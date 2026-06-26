@@ -30,8 +30,8 @@ $ curl -fsS https://final-mock-test-sust-hackathon.onrender.com/health
 # 2) Analyze a real bKash-style complaint
 $ curl -fsS -X POST https://final-mock-test-sust-hackathon.onrender.com/analyze-ticket \
     -H 'content-type: application/json' \
-    -d '{"subject":"Payment deducted but not received",
-         "body":"I sent 1500 taka to merchant 01711xxxxxx yesterday at 3pm. Money was deducted from my bKash but merchant says they never got it. TXN-20260414-001. Please help, this is urgent.",
+    -d '{"ticket_id":"DEMO-001",
+         "complaint":"I sent 1500 taka to merchant 01711xxxxxx yesterday at 3pm. Money was deducted from my bKash but merchant says they never got it. TXN-20260414-001. Please help, this is urgent.",
          "channel":"email","language":"en"}'
 ```
 

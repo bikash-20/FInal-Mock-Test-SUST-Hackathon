@@ -5,7 +5,7 @@
 
 Deterministic, safety-first microservice that turns free-form bKash customer complaints (English, Bengali, or Banglish) into a structured triage decision — intent, severity, evidence verdict, recommended department, and a vetted customer reply.
 
-## 🚀 Live Deployment
+##  Live Deployment
 
 The service is live on Render and serving real traffic right now.
 

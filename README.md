@@ -1,6 +1,41 @@
 # QueueStorm Investigator
 
-Deterministic, safety-first microservice for the **bKash × SUST Codex Community Hackathon 2026 — Preliminary Round**.
+> Built by **bikash-20** for the **bKash × SUST Codex Community Hackathon 2026 — Preliminary Round**.
+> Repo: [`bikash-20/FInal-Mock-Test-SUST-Hackathon`](https://github.com/bikash-20/FInal-Mock-Test-SUST-Hackathon)
+
+Deterministic, safety-first microservice that turns free-form bKash customer complaints (English, Bengali, or Banglish) into a structured triage decision — intent, severity, evidence verdict, recommended department, and a vetted customer reply.
+
+## 🚀 Live Deployment
+
+The service is live on Render and serving real traffic right now.
+
+| | |
+|---|---|
+| **Production URL** | https://final-mock-test-sust-hackathon.onrender.com |
+| **Interactive docs (Swagger UI)** | https://final-mock-test-sust-hackathon.onrender.com/docs |
+| **ReDoc** | https://final-mock-test-sust-hackathon.onrender.com/redoc |
+| **OpenAPI spec** | https://final-mock-test-sust-hackathon.onrender.com/openapi.json |
+| **Status** | ✅ healthy — last verified `2026-06-26` |
+
+### Try it without installing anything
+
+```bash
+# 1) Health check — should respond in ~1s on first hit, <50ms after warmup
+$ curl -fsS https://final-mock-test-sust-hackathon.onrender.com/health
+{"status":"ok","version":"1.0.0","classifier_backend":"rule","python":"3.12.13",
+ "platform":"Linux-6.8.0-1057-aws-x86_64-with-glibc2.41","rss_mb":64.41,
+ "rss_limit_mb":350,"memory_ok":true,"strategy_ok":true,
+ "idempotency_cache":{"size":0,"max_size":2048,"ttl_sec":600,"hits":0,"misses":0}}
+
+# 2) Analyze a real bKash-style complaint
+$ curl -fsS -X POST https://final-mock-test-sust-hackathon.onrender.com/analyze-ticket \
+    -H 'content-type: application/json' \
+    -d '{"subject":"Payment deducted but not received",
+         "body":"I sent 1500 taka to merchant 01711xxxxxx yesterday at 3pm. Money was deducted from my bKash but merchant says they never got it. TXN-20260414-001. Please help, this is urgent.",
+         "channel":"email","language":"en"}'
+```
+
+The second call returns the full 11-field triage envelope — `case_type`, `evidence_verdict`, `severity`, `department`, `confidence`, `human_review_required`, `customer_reply`, and more — in under 50ms.
 
 Given a free-form customer complaint (English, Bengali, or Banglish), the service:
 
